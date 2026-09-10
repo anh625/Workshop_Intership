@@ -6,16 +6,16 @@ chapter: false
 pre: " <b> 4. </b> "
 ---
 
-Bên cạnh việc tự học và hoàn thành các khóa học chuyên môn, việc chủ động tham gia vào cộng đồng AWS rộng lớn là một trụ cột quan trọng trong hành trình trở thành Cloud Engineer của tôi. Việc tham dự các hội thảo công nghệ (Tech Summits), các buổi thực hành Builder Labs và những buổi Meetup của cộng đồng AWS User Group đã mang lại cho tôi những góc nhìn kiến trúc chuyên sâu, bối cảnh thực tế từ doanh nghiệp và cơ hội tiếp cận với các mô hình điện toán đám mây tiên tiến nhất.
+Song hành cùng việc tự nghiên cứu lý thuyết và thực hành qua các bài lab chuyên môn, việc tích cực hòa mình vào cộng đồng AWS là một bước đệm thiết yếu trên con đường phát triển chuyên môn Điện toán đám mây (Cloud Engineering) của tôi. Tham gia các diễn đàn kỹ thuật, hội thảo công nghệ quy mô lớn và các buổi giao lưu thực tế của cộng đồng AWS User Group đã mang đến cho tôi cái nhìn toàn diện về thực tiễn triển khai hạ tầng, học hỏi những bài học giải quyết sự cố thực tế từ các doanh nghiệp và cập nhật kịp thời các giải pháp công nghệ đám mây hiện đại.
 
-Việc tham gia các sự kiện này đã giúp tôi:
+Các hoạt động cộng đồng và hội thảo kỹ thuật này đã giúp tôi:
 
-- Khám phá các mô hình kiến trúc AWS hiện đại, các giải pháp Serverless đột phá và khung quản trị an toàn thông tin đám mây (Cloud Security Frameworks).
-- Phân tích chiến lược triển khai hệ thống quy mô Production và các bài học thực tế (Case Studies) từ các chuyên gia đầu ngành.
-- Trực tiếp kết nối và trao đổi cùng các AWS Solutions Architect, AWS Community Builder và các kỹ sư Senior DevOps.
-- Rút ngắn khoảng cách giữa lý thuyết và vận hành thực tế thông qua các cuộc thi GameDay tương tác cùng các buổi workshop kỹ thuật.
-- Mở rộng mạng lưới kết nối chuyên nghiệp và hợp tác với các kỹ sư đám mây có cùng định hướng.
-- Nắm bắt kịp thời các xu hướng công nghệ mới nổi, bao gồm phát triển ứng dụng Cloud-native và các thực hành CloudOps.
+- Nắm bắt các phương thức thiết kế kiến trúc đám mây tối ưu, các mô hình điện toán phi máy chủ (Serverless) cùng các tiêu chuẩn bảo mật hệ thống toàn diện.
+- Lắng nghe và phân tích các bài học thực chiến (Case Studies) trong quá trình vận hành, giám sát hệ thống chịu tải lớn từ các chuyên gia đầu ngành.
+- Giao lưu, mở rộng kết nối trực tiếp với các AWS Solutions Architect, AWS Community Builders và các kỹ sư DevOps dày dặn kinh nghiệm.
+- Nâng cao kỹ năng xử lý tình huống và cọ xát thực tế thông qua các thử thách mô phỏng sự cố và các buổi workshop tương tác chuyên sâu.
+- Xây dựng mạng lưới quan hệ chuyên môn gắn kết, chia sẻ kinh nghiệm cùng những đồng nghiệp và kỹ sư có chung định hướng nghề nghiệp.
+- Cập nhật xu hướng công nghệ tiên tiến như tự động hóa phát hành (CI/CD), văn hóa CloudOps và phát triển ứng dụng Cloud-Native.
 
 Các phần tóm tắt sự kiện dưới đây bao gồm:
 

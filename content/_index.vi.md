@@ -9,17 +9,17 @@ chapter: false
 
 ### Thông tin sinh viên:
 
-&emsp; **Họ và tên:** Vũ Văn Thanh Tùng
+&emsp; **Họ và tên:** Ngô Việt Anh
 
-&emsp; **Số điện thoại:** 0376734165
+&emsp; **Số điện thoại:** 0961361582
 
-&emsp; **Email:** tungvuvanthanh@gmail.com
+&emsp; **Email:** ngovietanh2003thtb@gmail.com
 
 &emsp; **Trường:** Đại học Xây dựng Hà Nội
 
 &emsp; **Chuyên ngành:** Công Nghệ Thông Tin
 
-&emsp; **Lớp:** 67PM2
+&emsp; **Lớp:** 66PM
 
 &emsp; **Công ty thực tập:** Công ty TNHH Amazon Web Services Viet Nam
 

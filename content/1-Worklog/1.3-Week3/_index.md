@@ -1,5 +1,5 @@
 ---
-title: "Week 3 - Worklog"
+title: "Worklog - Week 3"
 date: 2026-08-01
 weight: 3
 chapter: false
@@ -8,32 +8,23 @@ pre: " <b> 1.3. </b> "
 
 ### Week 3 Objectives:
 
-- Master AWS Interconnectivity & Hybrid Storage: Gain practical hands-on experience with AWS Transit Gateway, AWS File Storage Gateway, and hybrid virtual machine migration (VM Import/Export).
+- Master Amazon Elastic Compute Cloud (EC2) compute services and Amazon S3 object storage.
+- Understand the core differences between Block Storage (Amazon EBS, Instance Store) and Object Storage (Amazon S3).
+- Practice provisioning and establishing secure connections to EC2 instances (via SSH/Session Manager) and attaching IAM Roles.
+- Deploy a baseline Web application on EC2 and configure S3 for static asset storage.
 
-- Deploy Automated Data Protection & Backup: Configure centralized backup policies using AWS Backup, integrated with S3 storage and notification mechanisms.
+### Tasks to be deployed this week:
 
-- Configure Object Storage & Static Web Hosting: Learn Amazon S3 management, including bucket policies, Block Public Access settings, static website hosting, and Access Control Lists (ACLs).
-
-- Execute On-Premises to Cloud Migration: Practice exporting, uploading, importing, and deploying virtual machine images (AMIs) between on-premises environments and AWS.
-
-### Tasks to be carried out this week:
-
-| Day | Task                                                                                                                                                                                                                             | Start Date | Completion Date | Reference Material                      |
-| --- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- | --------------- | --------------------------------------- |
-| 2   | - Set up AWS Transit Gateway.<br>- Create Transit Gateway.<br>- Create Transit Gateway route tables.<br>- Add Transit Gateway routes to VPC route tables.                                                                        | 03/08/2026 | 03/08/2026      | https://cloudjourney.awsstudygroup.com/ |
-| 3   | - Deploy AWS Backup to the System.<br>- Create S3 Bucket.<br>- Create Backup plan. <br> - Set up notifications.                                                                                                                  | 04/08/2026 | 04/08/2026      | https://cloudjourney.awsstudygroup.com/ |
-| 4   | - Deploy File Storage Gateway.<br>- Create EC2 for Storage Gateway.<br>- Create Storage Gateway.<br>- Create File Shares.<br> - Connect File Shares on On-premise machine.                                                       | 05/08/2026 | 05/08/2026      | https://cloudjourney.awsstudygroup.com/ |
-| 5   | - Starting with Amazon S3.<br>- Enable static website feature.<br>- Configuring public access block. <br> - Configuring public objects.                                                                                          | 06/08/2026 | 06/08/2026      | https://cloudjourney.awsstudygroup.com/ |
-| 6   | - Export Virtual Machine from On-premises.<br>- Upload virtual machine to AWS.<br>- Import virtual machine to AWS. <br> - Deploy Instance from AMI. <br> - Setting up S3 bucket ACL.<br> - Export virtual machine from Instance. | 07/08/2026 | 07/08/2026      | https://cloudjourney.awsstudygroup.com/ |
+| Day | Tasks | Start Date | End Date | Resource / Documentation |
+| --- | --- | --- | --- | --- |
+| Sat | - Learn EC2 Instance Types, pricing models (On-Demand, Spot, Reserved), and Amazon EBS architecture.<br>- Explore the fundamentals and core features of Amazon Simple Storage Service (S3). | 01/08/2026 | 01/08/2026 | https://cloudjourney.awsstudygroup.com/ |
+| Mon | - Provision an EC2 Instance running Amazon Linux 2023 inside the Public Subnet.<br>- Create Key Pairs, configure Security Groups (inbound ports 22 SSH, 80 HTTP), and connect via SSH/EC2 Instance Connect. | 03/08/2026 | 03/08/2026 | https://cloudjourney.awsstudygroup.com/ |
+| Tue | - Manage Amazon EBS volumes (attaching additional volumes, resizing storage, creating EBS Snapshots).<br>- Write User Data scripts to automate Web Server (Nginx/Node.js) installation during instance launch. | 04/08/2026 | 04/08/2026 | https://cloudjourney.awsstudygroup.com/ |
+| Wed | - Create a uniquely named S3 Bucket and configure Bucket Versioning and Server-Side Encryption.<br>- Configure Static Website Hosting or S3 Bucket Policies to serve static web assets. | 05/08/2026 | 05/08/2026 | https://cloudjourney.awsstudygroup.com/ |
+| Thu | - Attach an IAM Instance Profile (Role) to EC2 for secure S3 access without hardcoding AWS Access Keys.<br>- Verify file upload and download operations between the EC2 server and Amazon S3. | 06/08/2026 | 06/08/2026 | https://cloudjourney.awsstudygroup.com/ |
 
 ### Week 3 Achievements:
 
-- Successfully Configured AWS Transit Gateway: Created Transit Gateway resource, established route tables, and updated VPC route tables to enable seamless cross-network routing.
-
-- Deployed Automated Backup Management: Provisioned S3 target buckets and configured automated AWS Backup plans with event notification systems.
-
-- Established File Storage Gateway: Deployed EC2-based Storage Gateway, configured file shares, and successfully mounted shares onto on-premises machines for hybrid access.
-
-- Implemented S3 Static Web Hosting & Security: Enabled static website hosting on Amazon S3 while properly configuring Block Public Access rules and object-level permissions.
-
-- Executed End-to-End VM Migration & Management: Completed full-cycle virtual machine export/import processes between on-premises and AWS, launched EC2 instances from converted AMIs, managed S3 ACLs, and exported instances back to VM formats.
+- Successfully launched and managed Amazon EC2 instances with full administrative control over Amazon EBS volumes.
+- Understood and implemented Amazon S3 for secure, highly durable static asset storage.
+- Operationalized a functional web application on EC2 communicating securely with S3 via IAM Roles.

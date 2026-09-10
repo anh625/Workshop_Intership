@@ -6,28 +6,41 @@ chapter: false
 pre: " <b> 3. </b> "
 ---
 
-Trong suốt 15 tuần thực tập, tôi đã xuất bản **3 bài blog kỹ thuật chuyên sâu** trên [AWS Study Group](https://www.facebook.com/groups/awsstudygroupfcj) — phân tích các tình huống thực tế trên AWS, giới thiệu các tính năng dịch vụ mới, tối ưu hóa chi phí bằng IaC và ứng dụng các dịch vụ AI để giải quyết bài toán doanh nghiệp cụ thể.
-
-| #      | Chủ đề                                                                                | Danh mục (Theo yêu cầu FCAJ)                       | Ngày đăng  |
-| ------ | ------------------------------------------------------------------------------------- | -------------------------------------------------- | ---------- |
-| Blog 1 | **Tối ưu chi phí EC2 & RDS tự động bằng AWS Lambda và EventBridge**                   | Tối ưu chi phí & Tự động hóa FinOps với Serverless | 01/08/2026 |
-| Blog 2 | **Tự động hóa số hóa hồ sơ y tế với Amazon Bedrock Data Automation + AWS HealthLake** | Sử dụng dịch vụ AI giải quyết bài toán ngành Y tế  | 03/05/2026 |
-| Blog 3 | **Giải bài toán phân tích hợp đồng thông minh với Doczy.ai™ trên AWS**                | Tính năng mới: Textract + Bedrock + Smart Chunking | 07/06/2026 |
+Trong 8 tuần thực tập, tôi đã hoàn thiện và xuất bản 3 bài blog trên [AWS Study Group](https://www.facebook.com/groups/awsstudygroupfcj). Các bài viết tập trung đúc kết những kiến thức cốt lõi, kinh nghiệm thực tế giải quyết bài toán hạ tầng, tối ưu chi phí và tự động hóa quy trình triển khai cho hệ thống Web Microservices trên AWS:
 
 ---
 
-### [3.1. Blog 1](3.1-Blog1/)
+### Danh sách 3 bài blog kỹ thuật:
 
-Vận hành môi trường không phải sản xuất (Dev, Test, Staging) 24/7 tạo ra lãng phí chi phí đám mây vô cùng lớn cho doanh nghiệp. Bài viết này giới thiệu một giải pháp FinOps tự động kết hợp **AWS Lambda**, **Amazon EventBridge** và **Resource Tagging** để tự động tắt các máy chủ EC2 và cơ sở dữ liệu RDS nhàn rỗi ngoài giờ làm việc. Bằng cách lên lịch tự động khởi động/dừng và xác thực thẻ tài nguyên, giải pháp này giúp các đội ngũ DevOps giảm tới **60-70%** chi phí điện toán không cần thiết mà không làm ảnh hưởng đến tiến độ công việc của lập trình viên.
+#### [1. Bài Blog 1: Thiết kế hạ tầng mạng an toàn và tối ưu chi phí NAT Gateway trên AWS](3.1-Blog1/)
+* **Chủ đề:** Mạng & Bảo mật AWS (Amazon VPC, Subnets, Internet Gateway, NAT Gateway, Security Groups & NACLs)
+* **Tóm tắt nội dung:**
+  - Hướng dẫn thiết kế Custom VPC Multi-AZ chuẩn hóa với 2 Public Subnets và các Private Subnets độc lập cho ứng dụng và cơ sở dữ liệu.
+  - Phân tích sự khác biệt và phối hợp giữa Security Groups (Stateful) và Network ACLs (Stateless) theo nguyên tắc đặc quyền tối thiểu (Least Privilege).
+  - Kinh nghiệm thực chiến kiểm soát ngân sách: Phương pháp quản lý, tự động bật/tắt NAT Gateway linh hoạt khi thực hành để tránh thâm hụt chi phí cho tài khoản cá nhân.
 
 ---
 
-### [3.2. Blog 2](3.2-Blog2/)
-
-Hàng triệu hồ sơ y tế bằng giấy tại các bệnh viện vẫn đang được nhập liệu thủ công với chi phí lên tới **hàng triệu USD/năm** và tỷ lệ lỗi từ 5-15%. Bài viết phân tích kiến trúc **serverless + event-driven** kết hợp **Amazon Bedrock Data Automation** (trích xuất hơn 50 trường dữ liệu lâm sàng bằng AI mà không cần dữ liệu huấn luyện) và **AWS HealthLake** (kho dữ liệu chuẩn FHIR R4 đạt chuẩn HIPAA) để chuyển đổi PDF quét thành dữ liệu y tế chuẩn hóa chỉ trong **~30 phút cho mỗi 1.000 hồ sơ** thay vì 2-3 tuần, với chi phí **<$0.50 mỗi hồ sơ** và tỷ lệ lỗi **<1%**.
+#### [2. Bài Blog 2: Triển khai kiến trúc Web Microservices chịu tải cao với Amazon ECS Fargate và ALB](3.2-Blog2/)
+* **Chủ đề:** Container & Cân bằng tải (Docker, Amazon ECR, Amazon ECS Fargate, Application Load Balancer)
+* **Tóm tắt nội dung:**
+  - Quy trình chuẩn hóa đóng gói 3 Microservices độc lập (Gateway Service, Worker Service, Order Service) bằng Docker đa tầng (Multi-stage build).
+  - Quản lý và lưu trữ image trên Amazon ECR; khởi tạo cụm Serverless Container Amazon ECS chạy trên AWS Fargate mà không cần quản trị máy chủ EC2.
+  - Cấu hình Application Load Balancer với Target Groups (chế độ IP Target Type) và kỹ thuật định tuyến theo đường dẫn (Path-based Routing: `/api/auth*`, `/api/products*`, `/api/orders*`).
+  - Cấu hình ECS Service Auto Scaling (Target Tracking Policy theo chỉ số CPU 50%) giúp hệ thống tự động co giãn và tự phục hồi (Self-Healing).
 
 ---
 
-### [3.3. Blog 3](3.3-Blog3/)
+#### [3. Bài Blog 3: Tự động hóa CI/CD Zero-Downtime cho ECS Fargate bằng GitHub Actions](3.3-Blog3/)
+* **Chủ đề:** DevOps & Tự động hóa phát hành (GitHub Actions, Rolling Update, CloudWatch & Amazon SNS)
+* **Tóm tắt nội dung:**
+  - Xây dựng đường ống CI/CD hiện đại hoàn toàn tự động bằng GitHub Actions Runner, loại bỏ các rào cản về hạn ngạch tài khoản AWS CodeBuild.
+  - Thiết lập các workflows độc lập kết hợp bộ lọc đường dẫn (`paths`), giúp chỉ build và deploy đúng microservice có mã nguồn thay đổi.
+  - Tích hợp bảo mật chuỗi kết nối cơ sở dữ liệu qua AWS Secrets Manager và phân quyền IAM CLI bảo mật.
+  - Thực thi cập nhật ứng dụng không gián đoạn dịch vụ (Zero-Downtime Rolling Update) và thiết lập hệ thống quan sát tập trung qua CloudWatch Dashboard kèm cảnh báo sự cố tức thì qua Amazon SNS.
 
-AArete đã xây dựng **Doczy.ai™** — một hệ thống phân tích hợp đồng thông minh chạy trên AWS đã xử lý **2.5 triệu hợp đồng (~50 triệu trang)** trong 22 tháng, đạt độ chính xác **99%** (so với 55% của các hệ thống dựa trên quy tắc cũ), thực hiện **137 triệu lượt gọi API Bedrock** và tiết kiệm cho khách hàng **~$330 triệu USD**. Bài viết đi sâu vào kiến trúc **Textract + Bedrock + Smart Chunking** (bằng sáng chế cốt lõi của AArete) và **phân cụm kép (dual clustering)** — một mô hình mạnh mẽ cho tài liệu pháp lý mà bất kỳ đội ngũ nào đang xây dựng hệ thống RAG đều có thể học hỏi.
+---
+
+### Giá trị và đóng góp cho cộng đồng
+- Đóng góp chuỗi bài hướng dẫn kỹ thuật chi tiết (step-by-step) bám sát các tình huống thực tế của kỳ thực tập đám mây AWS FCAJ.
+- Giúp các thành viên mới tiếp cận nắm vững quy trình chuyển đổi từ mô hình Monolithic truyền thống sang kiến trúc Cloud-Native Microservices hiện đại, an toàn và tối ưu chi phí.

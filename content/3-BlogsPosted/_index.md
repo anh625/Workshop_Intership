@@ -6,28 +6,41 @@ chapter: false
 pre: " <b> 3. </b> "
 ---
 
-During the 15-week internship I published **3 in-depth technical blogs** on [AWS Study Group](https://www.facebook.com/groups/awsstudygroupfcj) — analyzing real-world case studies on AWS, covering new service features, cost optimization with IaC, and using AI services to solve concrete enterprise problems.
-
-| #      | Topic                                                                                         | Category (per FCAJ requirement)                          | Date       |
-| ------ | --------------------------------------------------------------------------------------------- | -------------------------------------------------------- | ---------- |
-| Blog 1 | **Automated EC2 & RDS Cost Optimization with AWS Lambda and EventBridge**                     | Cost optimization & FinOps automation with Serverless    | 01/08/2026 |
-| Blog 2 | **Automate medical record digitization with Amazon Bedrock Data Automation + AWS HealthLake** | Using AI services to solve a healthcare industry problem | 03/05/2026 |
-| Blog 3 | **Solving automated contract intelligence with Doczy.ai™ on AWS**                             | New features: Textract + Bedrock + Smart Chunking        | 07/06/2026 |
+During the 8-week internship, I completed and published 3 technical blog posts on the [AWS Study Group](https://www.facebook.com/groups/awsstudygroupfcj) community. These articles synthesize core theoretical knowledge and hands-on operational experience gained while building secure cloud network architectures, deploying serverless containerized microservices, and automating CI/CD pipelines on AWS:
 
 ---
 
-### [3.1. Blog 1](3.1-Blog1/)
+### Technical Blog Posts List:
 
-Running non-production environments (Dev, Test, Staging) 24/7 generates massive idle cloud spend for enterprises. This blog introduces an automated FinOps pattern combining **AWS Lambda**, **Amazon EventBridge**, and **Resource Tagging** to dynamically shut down idle EC2 instances and RDS databases outside working hours. By scheduling automated start/stop actions and validating instance tags, this solution helps DevOps teams reduce non-production compute costs by up to **60-70%** without impacting developer workflows.
+#### [1. Blog Post 1: Designing Secure Multi-Tier VPC Infrastructure and Optimizing NAT Gateway Costs on AWS](3.1-Blog1/)
+* **Topic:** AWS Networking & Security (Amazon VPC, Subnets, Internet Gateway, NAT Gateway, Security Groups & NACLs)
+* **Summary of Content:**
+  - Comprehensive guide on architecting a standardized Multi-AZ Custom VPC featuring 2 Public Subnets and isolated Private Subnets for application and database workloads.
+  - In-depth comparison and collaborative implementation of Security Groups (Stateful) and Network Access Control Lists (NACLs - Stateless) following the Principle of Least Privilege.
+  - Practical cost-optimization techniques: Best practices for managing, provisioning, and dynamically tearing down NAT Gateways during hands-on labs to prevent unexpected personal billing spikes.
 
 ---
 
-### [3.2. Blog 2](3.2-Blog2/)
-
-Millions of paper medical records in hospitals are still being keyed in manually at a cost of **millions of USD/year** and an error rate of 5-15%. This blog analyzes a **serverless + event-driven** architecture combining **Amazon Bedrock Data Automation** (extracts 50+ clinical fields with AI, no training data needed) and **AWS HealthLake** (a HIPAA-eligible FHIR R4 data store) to convert scanned PDFs into standardized medical data in **~30 minutes per 1,000 records** instead of 2-3 weeks, at a cost of **<$0.50 per record** with an error rate of **<1%**.
+#### [2. Blog Post 2: Deploying Resilient Web Microservices Architecture with Amazon ECS Fargate and ALB](3.2-Blog2/)
+* **Topic:** Containers & High Availability (Docker, Amazon ECR, Amazon ECS Fargate, Application Load Balancer)
+* **Summary of Content:**
+  - Standardized Docker multi-stage build workflows for containerizing 3 independent microservices (Gateway Service, Worker Service, Order Service).
+  - Storing container artifacts on Amazon ECR and launching an Amazon ECS Cluster powered by AWS Fargate (Serverless compute engine without underlying EC2 server management).
+  - Configuring Application Load Balancers (ALB) with Target Groups (IP target mode) and setting up Path-based Routing rules (`/api/auth*`, `/api/products*`, `/api/orders*`).
+  - Implementing ECS Service Auto Scaling (Target Tracking Policy based on 50% CPU utilization) to enable seamless horizontal elasticity and self-healing mechanisms.
 
 ---
 
-### [3.3. Blog 3](3.3-Blog3/)
+#### [3. Blog Post 3: Automating Zero-Downtime CI/CD Continuous Delivery for ECS Fargate Using GitHub Actions](3.3-Blog3/)
+* **Topic:** DevOps & Release Automation (GitHub Actions, Rolling Update, CloudWatch & Amazon SNS)
+* **Summary of Content:**
+  - Building modern, end-to-end automated CI/CD pipelines using GitHub Actions Runners to bypass CodeBuild quota limitations on standard tier accounts.
+  - Designing isolated workflows per service with Git path filters (`paths`) to trigger automated builds and ECR pushes exclusively for modified microservices code.
+  - Hardening sensitive database credentials via AWS Secrets Manager alongside secure IAM CLI credential configurations.
+  - Executing zero-downtime rolling deployments (`aws ecs update-service --force-new-deployment`) paired with centralized observability on CloudWatch Dashboards and real-time incident alerting through Amazon SNS.
 
-AArete built **Doczy.ai™** — a contract-intelligence system running on AWS that processed **2.5 million contracts (~50 million pages)** in 22 months, reaching **99% accuracy** (vs. 55% for older rules-based systems), making **137 million Bedrock API calls** and saving customers **~$330M**. This blog walks through the **Textract + Bedrock + Smart Chunking** architecture (AArete's core patent) and **dual clustering** (semantic + structural) — a powerful pattern for legal documents that any team building a RAG system can learn from.
+---
+
+### Community Value and Contribution
+- Contributed detailed, step-by-step technical implementation guides tailored to real-world cloud internship challenges within the AWS FCAJ program.
+- Assisted community members and aspiring cloud engineers in transitioning from monolithic legacy systems to modern, resilient, and cost-optimized Cloud-Native Microservices architectures.

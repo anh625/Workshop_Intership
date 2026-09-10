@@ -6,24 +6,28 @@ chapter: false
 pre: " <b> 1. </b> "
 ---
 
-<!-- # Worklog -->
+<!-- # Worklog Overview -->
 
-This section summarizes my internship progress over **12 weeks**. Throughout the internship, I followed a structured learning roadmap that started with AWS fundamental services and gradually advanced to designing, developing, deploying, and operating a complete cloud-based application.
+This section presents the **8-week** internship progression. Throughout the internship period, I followed a structured learning and implementation roadmap, starting from fundamental AWS services, progressively designing, provisioning network infrastructure, configuring databases, containerizing applications, and establishing CI/CD automation for a Web Microservices architecture on the cloud.
 
-During the first eight weeks, I focused on learning AWS core services such as IAM, EC2, VPC, Amazon S3, Amazon RDS, Security Groups, Network ACLs, Amazon Route 53, Application Load Balancer, Amazon CloudWatch, Docker, Amazon ECS, and CI/CD concepts. These activities provided the technical foundation required for the internship project.
+During the 8-week internship, I focused on mastering and practicing core AWS services including: IAM, Billing/Budgets, VPC, Amazon EC2, Amazon S3, Amazon RDS, Amazon DynamoDB, Application Load Balancer (ALB), Auto Scaling Groups (ASG), Docker, Amazon ECR, Amazon ECS (Fargate), AWS CodePipeline, Amazon CloudWatch, and AWS WAF/Secrets Manager. These served as essential foundations for delivering the final project.
 
-From Week 9 onward, I began preparing the internship project by researching technologies, designing the system architecture, developing the application, and finally deploying the complete solution on AWS Cloud.
+The internship capstone project, **Web Microservices Application System with CI/CD and Auto Scaling on AWS**, was successfully designed, load-tested, and deployed featuring high availability, dynamic scaling, and standard DevOps continuous delivery pipelines.
 
-The internship project, **TechMarket E-Commerce Platform**, was successfully developed and deployed using Amazon ECS Fargate, Amazon ECR, Amazon S3, MongoDB Atlas, Application Load Balancer, Amazon Route 53, AWS Certificate Manager (ACM), Amazon CloudWatch, and AWS CodeBuild.
+The detailed weekly breakdown is presented as follows:
 
-The weekly worklog is organized as follows:
+**Week 1:** [AWS Fundamentals, Account Setup, Billing & IAM](1.1-week1/)
 
-**Week 1:** [AWS Fundamentals: Account Setup, IAM Security, Budgets & Support Plans](1.1-week1/)
+**Week 2:** [Secure Network Infrastructure: VPC, Subnets, Internet Gateway & Security Groups](1.2-week2/)
 
-**Week 2:** [AWS Networking & Security: VPC, Hybrid DNS, Active Directory & Site-to-Site VPN](1.2-week2/)
+**Week 3:** [Compute & Storage: Amazon EC2, Amazon S3 & Block/Object Storage](1.3-week3/)
 
-**Week 3:** [AWS Advanced Networking & Storage: Transit Gateway, Backup, File Gateway & VM Migration](1.3-week3/)
+**Week 4:** [Databases: Amazon RDS (Relational) & Amazon DynamoDB (NoSQL)](1.4-week4/)
 
-**Week 4:** [AWS Enterprise Storage & Security: FSX, S3 CRR, Security Hub & Lambda Automation](1.4-week4/)
+**Week 5:** [Load Balancing & Auto Scaling: Application Load Balancer (ALB) & Auto Scaling Groups (ASG)](1.5-week5/)
 
-**Week 5:** [AWS Security Boundaries, Data Governance & Database Migration](1.5-week5/)
+**Week 6:** [Containers & Microservices: Docker, Amazon ECR & Deployment with Amazon ECS Fargate](1.6-week6/)
+
+**Week 7:** [DevOps & Monitoring: CI/CD Pipeline (CodePipeline/GitHub Actions), CloudWatch & AWS Budgets](1.7-week7/)
+
+**Week 8:** [Advanced Security, Troubleshooting & Capstone Web Microservices Finalization](1.8-week8/)

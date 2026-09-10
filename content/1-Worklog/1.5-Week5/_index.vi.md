@@ -8,34 +8,23 @@ pre: " <b> 1.5. </b> "
 
 ### Mục tiêu tuần 5:
 
-- Nắm vững ranh giới bảo mật IAM & kiểm soát truy cập: Triển khai ranh giới quyền hạn IAM (permission boundaries) để giới hạn quyền của người dùng và thực thi các hạn chế quản trị một cách an toàn.
-
-- Triển khai mã hóa dữ liệu khi lưu trữ & ghi nhật ký kiểm toán: Sử dụng AWS Key Management Service (KMS) kết hợp với Amazon S3, AWS CloudTrail và Amazon Athena để mã hóa phía máy chủ và kiểm toán bảo mật.
-
-- Chuyển đổi lược đồ cơ sở dữ liệu & di chuyển dữ liệu: Thực hiện quy trình di chuyển cơ sở dữ liệu bằng AWS Database Migration Service (DMS) thông qua cấu hình endpoint nguồn/đích và giám sát các tác vụ nhân bản (replication).
-
-- Xây dựng hồ dữ liệu (Data Lake) & quy trình phân tích trên cloud: Thiết lập các pipeline chuyển đổi dữ liệu bằng Glue DataBrew, Glue Data Catalog, Amazon Athena để truy vấn và Amazon QuickSight để trực quan hóa.
-
-- Quản lý cơ sở dữ liệu NoSQL & tích hợp AWS CLI: Thực hiện quản lý Amazon DynamoDB thông qua AWS Management Console, AWS CloudShell và cấu hình AWS CLI.
+- Nắm vững nguyên lý hoạt động của bộ cân bằng tải Application Load Balancer (ALB) trong việc phân phối lưu lượng truy cập.
+- Hiểu và cấu hình nhóm tự động co giãn Auto Scaling Groups (ASG) cho tầng máy chủ.
+- Thiết lập các chính sách co giãn tự động (Scaling Policies) dựa trên tải hệ thống thực tế (CPU, Network, Request Count).
+- Xây dựng hệ thống Web có độ sẵn sàng cao (High Availability), chịu lỗi (Fault Tolerance) và tự phục hồi (Self-Healing).
 
 ### Các công việc cần triển khai trong tuần này:
 
-| Thứ | Công việc                                                                                                                                                                                                      | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                          |
-| --- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | --------------------------------------- |
-| 2   | - Giới hạn quyền người dùng bằng ranh giới quyền hạn IAM.<br>- Tạo chính sách hạn chế.<br>- Tạo người dùng IAM bị giới hạn.<br>- Kiểm tra giới hạn của người dùng IAM.                                         | 17/08/2026   | 17/08/2026      | https://cloudjourney.awsstudygroup.com/ |
-| 3   | - Mã hóa dữ liệu khi lưu trữ với AWS KMS.<br>- Tạo Key Management Service.<br>- Tạo Amazon S3. <br> - Tạo AWS CloudTrail và Amazon Athena.                                                                     | 18/08/2026   | 18/08/2026      | https://cloudjourney.awsstudygroup.com/ |
-| 4   | - Chuyển đổi lược đồ & di chuyển cơ sở dữ liệu.<br>- Chọn nguồn DMS.<br>- Chọn đích DMS.<br>- Giám sát các tác vụ di chuyển DMS.                                                                               | 19/08/2026   | 19/08/2026      | https://cloudjourney.awsstudygroup.com/ |
-| 5   | - Xây dựng hồ dữ liệu (Data Lake) với dữ liệu của bạn.<br>- Thiết lập DataBrew.<br>- Cấu hình vai trò (roles) cho AWS Glue. <br> - Tạo Data Catalog.<br> - Cài đặt Athena.<br> - Trực quan hóa với QuickSight. | 20/08/2026   | 20/08/2026      | https://cloudjourney.awsstudygroup.com/ |
-| 6   | - Làm việc với Amazon DynamoDB.<br>- Quản lý bằng AWS Management Console.<br>- Sử dụng AWS CloudShell. <br> - Cấu hình AWS CLI.                                                                                | 21/08/2026   | 21/08/2026      | https://cloudjourney.awsstudygroup.com/ |
+| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
+| --- | --- | --- | --- | --- |
+| 7 | - Tìm hiểu lý thuyết Elastic Load Balancing (ELB) và chuyên sâu Application Load Balancer (Layer 7).<br>- Tìm hiểu cơ chế hoạt động của Auto Scaling Groups, Launch Templates và Target Groups. | 15/08/2026 | 15/08/2026 | https://cloudjourney.awsstudygroup.com/ |
+| 2 | - Tạo Launch Template chuẩn hóa cấu hình máy chủ EC2 (AMI, Instance Type, Security Group, User Data tự triển khai Web App).<br>- Tạo Target Group và cấu hình Health Checks để giám sát trạng thái máy chủ. | 17/08/2026 | 17/08/2026 | https://cloudjourney.awsstudygroup.com/ |
+| 3 | - Khởi tạo Application Load Balancer (ALB) nằm trên các Public Subnets.<br>- Cấu hình Listeners và Routing Rules điều phối traffic về Target Group. | 18/08/2026 | 18/08/2026 | https://cloudjourney.awsstudygroup.com/ |
+| 4 | - Khởi tạo Auto Scaling Group (ASG) gắn với Launch Template, triển khai instance trong các Private Subnets.<br>- Thiết lập dung lượng nhóm (Min Capacity, Desired Capacity, Max Capacity) và tích hợp vào Target Group của ALB. | 19/08/2026 | 19/08/2026 | https://cloudjourney.awsstudygroup.com/ |
+| 5 | - Cấu hình Dynamic Scaling Policy (Target Tracking dựa trên chỉ số CPU 50%).<br>- Thực hiện Stress Test tải máy chủ để quan sát quá trình Scale-out (tự thêm máy chủ) và Scale-in (tự giảm máy chủ). | 20/08/2026 | 20/08/2026 | https://cloudjourney.awsstudygroup.com/ |
 
 ### Kết quả đạt được tuần 5:
 
-- Thực thi thành công ranh giới quyền hạn IAM: Đã tạo các chính sách hạn chế tùy chỉnh và giới hạn người dùng IAM, xác minh ranh giới quyền hạn thông qua kiểm thử truy cập thực tế.
-
-- Triển khai mã hóa KMS & kiểm toán CloudTrail: Đã cấu hình khóa AWS KMS để mã hóa Amazon S3 khi lưu trữ, tích hợp AWS CloudTrail để theo dõi hoạt động, và truy vấn nhật ký kiểm toán bằng Amazon Athena.
-
-- Hoàn thành di chuyển cơ sở dữ liệu toàn diện: Đã cấu hình endpoint nguồn và đích của AWS DMS, thực thi thành công các tác vụ di chuyển dữ liệu và giám sát hiệu suất di chuyển.
-
-- Xây dựng hồ dữ liệu vận hành & bảng điều khiển (Dashboard): Đã cấu hình vai trò IAM cho AWS Glue, Data Catalog và AWS Glue DataBrew cho các hoạt động ETL, chạy truy vấn trong Athena và xây dựng các bản trực quan hóa tương tác trong Amazon QuickSight.
-
-- Thành thạo Amazon DynamoDB & các thao tác AWS CLI: Đã tạo và quản lý các bảng NoSQL DynamoDB thông qua AWS Management Console, AWS CloudShell, và AWS CLI được cấu hình cục bộ.
+- Thiết lập thành công mô hình cân bằng tải ALB kết hợp Auto Scaling Groups trên đa vùng Availability Zone.
+- Hệ thống tự động phát hiện máy chủ lỗi và thay thế máy chủ mới mà không làm gián đoạn dịch vụ người dùng.
+- Kiểm chứng thành công khả năng tự động co giãn hệ thống khi chịu tải giả lập cao.

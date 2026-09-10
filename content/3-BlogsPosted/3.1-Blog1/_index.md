@@ -1,220 +1,94 @@
 ---
-title: "Blog 1"
-date: 2026-08-01
+title: "Blog 1: Designing Secure Multi-Tier VPC Infrastructure and Optimizing NAT Gateway Costs on AWS"
+date: 2026-08-24
 weight: 1
 chapter: false
 pre: " <b> 3.1. </b> "
 ---
 
-# Automating EC2 & RDS Cost Optimization with AWS Lambda and Amazon EventBridge
+Designing a robust Virtual Private Cloud (Amazon VPC) is the cornerstone of building secure, highly available, and enterprise-grade Cloud-Native architectures. For modern microservices running on serverless containers (Amazon ECS Fargate), a poorly planned network layout can introduce critical security risks or trigger unexpected billing surges caused by unmonitored NAT Gateway usage.
 
-## Context & Problem
+This article details the foundational design principles, step-by-step configuration workflows, and cost-control strategies applied when deploying a production-ready Multi-AZ Custom VPC on AWS.
 
-In cloud infrastructure management, non-production environments (Dev, Test, Staging) are typically only needed during business hours (e.g., 8:00 AM – 6:00 PM, Monday through Friday). However, these resources are frequently left running **24/7 (168 hours/week)**, whereas they are actively used for only **~50 hours/week**.
+---
 
-Leaving compute instances and database clusters idle overnight and over weekends leads to up to **~70% unnecessary cloud spend** on non-production workloads.
+### 1. Architectural Requirements and Multi-AZ Design Principles
 
-Doing this manually — asking developers to manually stop and start their instances daily — is error-prone, inconsistent, and drains engineering productivity.
+To host containerized microservices managed by Application Load Balancers (ALB) and connected to backend relational databases (Amazon RDS MySQL), the underlying networking layer must comply with core AWS Well-Architected standards:
 
-So, how do we automate resource scheduling at enterprise scale while giving teams control over which workloads should be managed?
+* **Multi-AZ High Availability:** Network resources must span across at least two physically separated Availability Zones (specifically `ap-southeast-1a` and `ap-southeast-1b`) to ensure automatic fault tolerance against datacenter outages.
+* **Application Load Balancer Constraints:** An ALB strictly requires associations with at least two Public Subnets located in different AZs for redundant DNS resolution and round-robin traffic routing.
+* **Zero-Trust Private Workload Isolation:** Backend compute workloads (ECS Tasks) and database instances (Amazon RDS MySQL) must reside exclusively inside Private Subnets with public IP assignment disabled (`Auto-assign public IP: DISABLED`).
+* **One-Way Egress Internet Connectivity:** Private containers require outbound internet connectivity to pull base images from Amazon ECR and install application packages, while strictly blocking all unsolicited inbound connections from the public web.
 
-**So what's the right approach?**
+---
 
-## Solution Architecture: Event-Driven FinOps Automation
+### 2. Network Planning and Subnet Partitioning
 
-![Automated EC2 & RDS Cost Optimization Architecture](/images/blog/blog1.png)
+The VPC is allocated a primary IPv4 CIDR block of `10.0.0.0/16` (65,536 private IP addresses), cleanly partitioned into four dedicated subnets across two AZs:
 
-The solution uses a **Serverless & Event-Driven** approach combining **Amazon EventBridge**, **AWS Lambda (Python/Boto3)**, and **AWS Resource Tagging**:
+| Subnet Identifier | Availability Zone | CIDR Block | Architectural Role | Hosted Resources & Components |
+| :--- | :--- | :--- | :--- | :--- |
+| **Public-Subnet-1** | `ap-southeast-1a` | `10.0.1.0/24` | Primary Ingress Gateway | Internet Gateway route, ALB Node 1, NAT Gateway & Elastic IP |
+| **Public-Subnet-2** | `ap-southeast-1b` | `10.0.2.0/24` | Secondary Ingress Gateway | Internet Gateway route, ALB Node 2 (Multi-AZ failover target) |
+| **Private-Subnet-1** | `ap-southeast-1a` | `10.0.11.0/24` | Primary Isolated Workload Tier | ECS Tasks (Gateway, Worker, Order), Primary RDS MySQL Instance |
+| **Private-Subnet-2** | `ap-southeast-1b` | `10.0.12.0/24` | Standby Isolated Workload Tier | ECS Auto-scaled Tasks, DB Subnet Group failover target |
 
-- **Tag-based Selection**: Only resources tagged with `AutoScheduler = true` are targeted, protecting critical infrastructure.
-- **Scheduled Triggers**: EventBridge cron rules trigger Lambda functions at designated start/stop times (e.g., Stop at 7:00 PM, Start at 7:00 AM).
-- **Multi-Service Support**: Handles both standalone EC2 instances and Amazon RDS DB instances/clusters seamlessly.
-- **Zero Idle Infrastructure Cost**: The automation relies entirely on serverless services, operating well within the AWS Free Tier.
+#### Route Table Routing Policies
+* **Public Route Table:** Associated with Public Subnet 1 and Public Subnet 2, configured with the default rule `0.0.0.0/0 -> project-igw`.
+* **Private Route Table:** Associated with Private Subnet 1 and Private Subnet 2, configured with the outbound rule `0.0.0.0/0 -> project-nat-public1-ap-southeast-1a`.
 
-## 1. IAM Policy & Role Configuration
+---
 
-To allow AWS Lambda to inspect and manage EC2 and RDS instances securely, create an IAM Role with a least-privilege policy.
+### 3. Layered Defense: Security Groups Chaining (Least Privilege)
 
-```json
-{
-  "Version": "2012-10-17",
-  "Statement": [
-    {
-      "Sid": "EC2SchedulerPermissions",
-      "Effect": "Allow",
-      "Action": [
-        "ec2:DescribeInstances",
-        "ec2:StartInstances",
-        "ec2:StopInstances"
-      ],
-      "Resource": "*"
-    },
-    {
-      "Sid": "RDSSchedulerPermissions",
-      "Effect": "Allow",
-      "Action": [
-        "rds:DescribeDBInstances",
-        "rds:StartDBInstance",
-        "rds:StopDBInstance",
-        "rds:DescribeDBClusters",
-        "rds:StartDBCluster",
-        "rds:StopDBCluster"
-      ],
-      "Resource": "*"
-    },
-    {
-      "Sid": "LoggingPermissions",
-      "Effect": "Allow",
-      "Action": [
-        "logs:CreateLogGroup",
-        "logs:CreateLogStream",
-        "logs:PutLogEvents"
-      ],
-      "Resource": "arn:aws:logs:*:*:*"
-    }
-  ]
-}
-```
+To prevent lateral threat progression, the architecture implements Defense in Depth by referencing security groups dynamically rather than whitelisting broad IP subnets:
 
-## 2. Core Automation Logic: AWS Lambda (Python 3.12)
+**Internet (0.0.0.0/0) ──[Port 80/443]──> alb-sg ──[Port 3000, 3001, 3002]──> ecs-tasks-sg ──[Port 3306]──> rds-sg**
 
-The single Lambda function below dynamically evaluates an input payload (`"action": "start"` or `"action": "stop"`) to filter and execute status changes for both EC2 and RDS resources.
+#### Layer-by-Layer Security Specifications:
+1. **Edge Ingress Layer (alb-sg):**
+   * Stationed in the Public Subnets to receive public web traffic.
+   * Inbound Rules: Allow HTTP (Port 80) and HTTPS (Port 443) from `0.0.0.0/0`.
+   * Outbound Rules: Default allow all traffic.
+2. **Container Application Layer (ecs-tasks-sg):**
+   * Shields container workloads in Private Subnets, denying all direct connections from the internet.
+   * Inbound Rules: Authorize custom TCP ports 3000 (Gateway), 3001 (Worker), and 3002 (Order) sourced exclusively from `alb-sg`.
+   * Outbound Rules: Default allow all traffic through the NAT Gateway for ECR pulls and outbound API integration.
+3. **Data Persistence Layer (rds-sg):**
+   * Isolated within the DB Subnet Group.
+   * Inbound Rules: Authorize MySQL TCP port 3306 restricted strictly to traffic originating from `ecs-tasks-sg`.
+   * Outbound Rules: Default configurations.
 
-```python
-import os
-import logging
-import boto3
+---
 
-logger = logging.getLogger()
-logger.setLevel(logging.INFO)
+### 4. The NAT Gateway Dilemma: Production HA vs. Lab Cost Optimization
 
-ec2 = boto3.client('ec2')
-rds = boto3.client('rds')
+A Managed NAT Gateway provides reliable throughput and zero administration overhead, yet its baseline pricing makes it one of the leading drivers of unexpected cloud costs during student internships and sandbox evaluations.
 
-TARGET_TAG_KEY = os.environ.get('TARGET_TAG_KEY', 'AutoScheduler')
-TARGET_TAG_VALUE = os.environ.get('TARGET_TAG_VALUE', 'true')
+#### Pricing Model Mechanics
+* **Fixed Hourly Surcharge:** Approximately `$0.045/hour` per NAT Gateway ($\approx \$32.40\text{/month}$), billed continuously as long as the resource remains provisioned.
+* **Data Processing Fee:** Charged at approximately `$0.045/GB` for all outbound traffic flowing through the gateway.
+* **Unattached Elastic IP Penalty:** Allocated Elastic IPs must be associated with an active NAT Gateway. Releasing the NAT Gateway without releasing its Elastic IP results in idle IP address penalties.
 
+#### Strategy Evaluation:
+* **Enterprise Production Environments (Full High-Availability):** Deploy **2 NAT Gateways** across both Public Subnets (*1 per AZ* setting). If an outage impacts `AZ-a`, workloads in `AZ-b` maintain uninterrupted outbound internet egress.
+* **Internship and Lab Workloads (Cost-Optimized):** Provision only **1 NAT Gateway** situated inside `Public-Subnet-1` (*In 1 AZ* setting). Both private subnets route outbound traffic through this single gateway. Delete the NAT Gateway and release the Elastic IP immediately after testing to eliminate passive spend.
 
-def lambda_handler(event, context):
-    action = event.get('action', '').lower()
-    if action not in ['start', 'stop']:
-        logger.error(f"Invalid action '{action}'. Expected 'start' or 'stop'.")
-        return {'statusCode': 400, 'body': 'Invalid action'}
+---
 
-    logger.info(f"Starting resource {action} sequence...")
+### 5. Deployment Guide and Safe Decommissioning Workflow
 
-    # Manage EC2 Instances
-    manage_ec2_instances(action)
+#### Rapid Deployment via VPC Wizard ("VPC and more")
+1. Open the AWS Management Console > **VPC** > Click **Create VPC** > Select **VPC and more**.
+2. Set configuration parameters: `Name tag auto-generation`: `project-vpc`; `IPv4 CIDR block`: `10.0.0.0/16`.
+3. Specify topology: Select **2 Availability Zones**, **2 Public subnets**, and **2 Private subnets**.
+4. Set routing settings: Choose **In 1 AZ** under `NAT gateways` and set `VPC Endpoints` to **None**.
+5. Verify that **Enable DNS hostnames** and **Enable DNS resolution** remain active to ensure internal DNS resolution for AWS services.
+6. Click **Create VPC** to automatically orchestrate all VPC infrastructure components.
 
-    # Manage RDS DB Instances
-    manage_rds_instances(action)
-
-    return {'statusCode': 200, 'body': f"Resource {action} execution completed."}
-
-
-def manage_ec2_instances(action):
-    filters = [
-        {'Name': f'tag:{TARGET_TAG_KEY}', 'Values': [TARGET_TAG_VALUE]},
-        {'Name': 'instance-state-name', 'Values': ['stopped' if action == 'start' else 'running']}
-    ]
-
-    response = ec2.describe_instances(Filters=filters)
-    instance_ids = []
-
-    for reservation in response.get('Reservations', []):
-        for instance in reservation.get('Instances', []):
-            instance_ids.append(instance['InstanceId'])
-
-    if not instance_ids:
-        logger.info(f"No EC2 instances eligible for action: {action}")
-        return
-
-    if action == 'start':
-        ec2.start_instances(InstanceIds=instance_ids)
-        logger.info(f"Successfully initiated START for EC2 Instances: {instance_ids}")
-    else:
-        ec2.stop_instances(InstanceIds=instance_ids)
-        logger.info(f"Successfully initiated STOP for EC2 Instances: {instance_ids}")
-
-
-def manage_rds_instances(action):
-    response = rds.describe_db_instances()
-
-    for db in response.get('DBInstances', []):
-        db_id = db['DBInstanceIdentifier']
-        db_status = db['DBInstanceStatus']
-
-        # Verify tag existence
-        arn = db['DBInstanceArn']
-        tags_response = rds.list_tags_for_resource(ResourceName=arn)
-        tag_list = tags_response.get('TagList', [])
-
-        has_target_tag = any(
-            t['Key'] == TARGET_TAG_KEY and t['Value'].lower() == TARGET_TAG_VALUE.lower()
-            for t in tag_list
-        )
-
-        if not has_target_tag:
-            continue
-
-        if action == 'start' and db_status == 'stopped':
-            rds.start_db_instance(DBInstanceIdentifier=db_id)
-            logger.info(f"Successfully initiated START for RDS Instance: {db_id}")
-        elif action == 'stop' and db_status == 'available':
-            rds.stop_db_instance(DBInstanceIdentifier=db_id)
-            logger.info(f"Successfully initiated STOP for RDS Instance: {db_id}")
-```
-
-## 3. Scheduling with Amazon EventBridge
-
-Create two Amazon EventBridge rules to trigger the same Lambda function with custom JSON payloads.
-
-### Rule 1: Stop Non-Prod Resources (Evening Rule)
-
-- **Schedule expression:** `cron(0 12 ? * MON-FRI *)` → 12:00 UTC = 19:00 UTC+7
-- **Target:** Lambda function
-- **Constant JSON input:**
-
-```json
-{
-  "action": "stop"
-}
-```
-
-### Rule 2: Start Non-Prod Resources (Morning Rule)
-
-- **Schedule expression:** `cron(0 0 ? * MON-FRI *)` → 00:00 UTC = 07:00 UTC+7
-- **Target:** Lambda function
-- **Constant JSON input:**
-
-```json
-{
-  "action": "start"
-}
-```
-
-## Results & Impact Analysis
-
-By shifting non-production resources from a 24/7 execution cycle to a scheduled ~50-hour work week model (7:00 AM – 7:00 PM, Mon–Fri), runtime is drastically reduced.
-
-| Metric                         | Unscheduled (Baseline)     | Automated via Lambda & EventBridge         |
-| ------------------------------ | -------------------------- | ------------------------------------------ |
-| Weekly operating hours         | 168 hours/week             | ~60 hours/week (includes buffer)           |
-| Monthly billable compute time  | ~720 hours/month           | ~260 hours/month                           |
-| Monthly compute cost reduction | 0%                         | ~64% savings                               |
-| Human intervention             | High (manual start/stop)   | Zero (100% event-driven)                   |
-| Operational impact             | Risk of forgetting to stop | Automatic & fully auditable via CloudWatch |
-
-## Key Takeaways & Best Practices
-
-- **Tagging policy enforcement:** Enforce standard tagging practices using AWS Organizations Tag Policies or AWS Config rules to ensure new non-production instances are automatically picked up by the scheduler.
-- **Handling Multi-AZ & Aurora clusters:** For Multi-AZ or Aurora DB clusters, use the `describe_db_clusters` and `stop_db_cluster` API endpoints accordingly.
-- **Graceful shutdowns:** Ensure developers do not run long-running, uncheckpointed background jobs outside business hours that could be disrupted by automated shutdowns.
-- **AWS RDS auto-restart caveat:** Amazon RDS automatically restarts stopped DB instances after 7 days to apply maintenance updates. The EventBridge cron schedule handles this by systematically enforcing stop commands on non-working days.
-
-## References
-
-- [AWS Lambda Developer Guide](https://docs.aws.amazon.com/lambda/)
-- [Amazon EventBridge Schedule Expressions](https://docs.aws.amazon.com/eventbridge/)
-- [Boto3 Documentation — EC2 Client](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/ec2.html)
-- [Boto3 Documentation — RDS Client](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/rds.html)
+#### Clean-Up Protocol (Preventing Association Lockouts)
+To avoid detachment conflicts (`Cannot be released with association IDs`), teardown must follow a strict reverse dependency order:
+1. **Delete NAT Gateway:** Navigate to `NAT gateways` > Select `project-nat-...` > Click **Actions** > **Delete NAT gateway**, then wait until status updates to *Deleted*.
+2. **Release Elastic IP:** Open `Elastic IPs` > Select the EIP previously bound to the NAT Gateway > Click **Actions** > **Release Elastic IP addresses**.
+3. **Delete VPC:** Navigate to `Your VPCs` > Select `project-vpc` > Click **Actions** > **Delete VPC** (all linked subnets, route tables, and gateways are purged safely).

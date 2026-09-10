@@ -9,17 +9,17 @@ chapter: false
 
 ### Student Information:
 
-&emsp; **Full Name:** Vũ Văn Thanh Tùng
+&emsp; **Full Name:** Ngô Việt Anh
 
-&emsp; **Phone Number:** 0376734165
+&emsp; **Phone Number:** 0961361582
 
-&emsp; **Email:** tungvuvanthanh@gmail.com
+&emsp; **Email:** ngovietanh2003thtb@gmail.com
 
 &emsp; **University:** Hanoi University of Civil Engineering
 
 &emsp; **Major:** Information Technology
 
-&emsp; **Class:** 67PM2
+&emsp; **Class:** 66PM
 
 &emsp; **Internship Company:** Amazon Web Services Viet Nam Company Limited
 

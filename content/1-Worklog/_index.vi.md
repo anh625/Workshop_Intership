@@ -8,22 +8,26 @@ pre: " <b> 1. </b> "
 
 <!-- # Nhật ký công việc -->
 
-Phần này trình bày quá trình thực tập trong **12 tuần**. Trong suốt thời gian thực tập, tôi đã thực hiện theo một lộ trình học tập và thực hành có hệ thống, bắt đầu từ các dịch vụ AWS cơ bản, sau đó từng bước thiết kế, phát triển, triển khai và vận hành một ứng dụng hoàn chỉnh trên nền tảng điện toán đám mây.
+Phần này trình bày quá trình thực tập trong **8 tuần**. Trong suốt thời gian thực tập, tôi đã thực hiện theo một lộ trình học tập và thực hành có hệ thống, bắt đầu từ các dịch vụ AWS cơ bản, sau đó từng bước thiết kế, xây dựng hạ tầng mạng, triển khai cơ sở dữ liệu, đóng gói ứng dụng container và thiết lập tự động hóa CI/CD cho hệ thống Web Microservices trên nền tảng điện toán đám mây.
 
-Trong tám tuần đầu, tôi tập trung tìm hiểu và thực hành các dịch vụ cốt lõi của AWS như IAM, EC2, VPC, Amazon S3, Amazon RDS, Security Groups, Network ACL, Amazon Route 53, Application Load Balancer, Amazon CloudWatch, Docker, Amazon ECS và các khái niệm về CI/CD. Đây là nền tảng quan trọng để triển khai đề tài thực tập.
+Trong 8 tuần thực tập, tôi tập trung tìm hiểu và thực hành các dịch vụ cốt lõi của AWS bao gồm: IAM, Billing/Budgets, VPC, Amazon EC2, Amazon S3, Amazon RDS, Amazon DynamoDB, Application Load Balancer (ALB), Auto Scaling Groups (ASG), Docker, Amazon ECR, Amazon ECS (Fargate), AWS CodePipeline, Amazon CloudWatch và AWS WAF/Secrets Manager. Đây là nền tảng quan trọng để hoàn thiện đề tài thực tập.
 
-Từ tuần 9, tôi bắt đầu chuẩn bị cho đề tài thực tập bằng việc nghiên cứu công nghệ, thiết kế kiến trúc hệ thống, phát triển ứng dụng và triển khai toàn bộ hệ thống lên AWS Cloud.
+Đề tài thực tập **Hệ thống ứng dụng Web Microservices chuẩn CI/CD và Auto Scaling trên AWS** đã được xây dựng, kiểm thử tải và triển khai thành công với kiến trúc chịu lỗi cao, co giãn tự động và quy trình phát hành liên tục chuẩn DevOps.
 
-Đề tài thực tập **TechMarket E-Commerce Platform** đã được xây dựng và triển khai thành công với các dịch vụ Amazon ECS Fargate, Amazon ECR, Amazon S3, MongoDB Atlas, Application Load Balancer, Amazon Route 53, AWS Certificate Manager (ACM), Amazon CloudWatch và AWS CodeBuild.
+Nội dung công việc của từng tuần được trình bày chi tiết như sau:
 
-Nội dung công việc của từng tuần được trình bày như sau:
+**Tuần 1:** [Tổng quan AWS, Tài khoản, Billing và IAM](1.1-week1/)
 
-**Tuần 1:** [Tổng quan AWS: Thiết lập tài khoản, Bảo mật IAM, Quản lý chi phí & ngân sách](1.1-week1/)
+**Tuần 2:** [Hạ tầng mạng an toàn: VPC, Subnets, Internet Gateway và Security Groups](1.2-week2/)
 
-**Tuần 2:** [Mạng & Bảo mật AWS: VPC, Hybrid DNS, Active Directory & Site-to-Site VPN](1.2-week2/)
+**Tuần 3:** [Điện toán & Lưu trữ: Amazon EC2, Amazon S3 và Lưu trữ Block/Object](1.3-week3/)
 
-**Tuần 3:** [Mạng Nâng cao & Lưu trữ AWS: Transit Gateway, Backup, File Gateway & Dịch chuyển Máy ảo](1.3-week3/)
+**Tuần 4:** [Cơ sở dữ liệu: Amazon RDS (Relational) và Amazon DynamoDB (NoSQL)](1.4-week4/)
 
-**Tuần 4:** [Lưu trữ & Bảo mật nâng cao AWS: FSX, S3 CRR, Security Hub & Tự động hóa Lambda](1.4-week4/)
+**Tuần 5:** [Cân bằng tải & Tự động mở rộng: Application Load Balancer (ALB) và Auto Scaling Groups (ASG)](1.5-week5/)
 
-**Tuần 5:** [Ranh giới bảo mật AWS, Quản trị dữ liệu & Di chuyển cơ sở dữ liệu](1.5-week5/)
+**Tuần 6:** [Container & Microservices: Docker, Amazon ECR và Triển khai với Amazon ECS Fargate](1.6-week6/)
+
+**Tuần 7:** [DevOps & Giám sát: CI/CD Pipeline (CodePipeline/GitHub Actions), CloudWatch và AWS Budgets](1.7-week7/)
+
+**Tuần 8:** [Bảo mật nâng cao, Khắc phục sự cố & Hoàn thiện Đồ án Web Microservices](1.8-week8/)

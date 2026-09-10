@@ -1,5 +1,5 @@
 ---
-title: "Week 5 - Worklog"
+title: "Worklog - Week 5"
 date: 2026-08-15
 weight: 5
 chapter: false
@@ -8,34 +8,23 @@ pre: " <b> 1.5. </b> "
 
 ### Week 5 Objectives:
 
-- Master IAM Security Boundaries & Access Control: Implement IAM permission boundaries to limit user permissions and enforce administrative restrictions safely.
+- Master the operational principles of Application Load Balancers (ALB) for effective traffic distribution.
+- Understand and configure Auto Scaling Groups (ASG) for the compute tier.
+- Implement Dynamic Scaling Policies based on real-time system metrics (CPU Utilization, Network In/Out, Request Count).
+- Build a resilient web architecture ensuring High Availability, Fault Tolerance, and Self-Healing capabilities.
 
-- Implement Data Encryption at Rest & Audit Logging: Utilize AWS Key Management Service (KMS) with Amazon S3, AWS CloudTrail, and Amazon Athena for server-side encryption and security auditing.
+### Tasks to be deployed this week:
 
-- Database Schema Conversion & Data Migration: Execute database migration workflows using AWS Database Migration Service (DMS) by configuring source/target endpoints and monitoring replication tasks.
-
-- Build Cloud Data Lakes & Analytics Pipelines: Set up data transformation pipelines using AWS Glue DataBrew, Glue Data Catalog, Amazon Athena for queries, and Amazon QuickSight for visualization.
-
-- NoSQL Database Management & AWS CLI Integration: Perform Amazon DynamoDB management via AWS Management Console, AWS CloudShell, and AWS CLI configurations.
-
-### Tasks to be carried out this week:
-
-| Day | Task                                                                                                                                                                                            | Start Date | Completion Date | Reference Material                      |
-| --- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- | --------------- | --------------------------------------- |
-| 2   | - Limitation of user rights with IAM permission boundary.<br>- Create Restriction Policy.<br>- Create IAM Limited User.<br>- Test IAM User Limits.                                              | 17/08/2026 | 17/08/2026      | https://cloudjourney.awsstudygroup.com/ |
-| 3   | - Encrypt at rest with AWS KMS.<br>- Create Key Management Service.<br>- Create Amazon S3. <br> - Create AWS CloudTrail and Amazon Athena.                                                      | 18/08/2026 | 18/08/2026      | https://cloudjourney.awsstudygroup.com/ |
-| 4   | - Database Schema Conversion & Migration.<br>- Select your DMS source.<br>- Select your DMS Target.<br>- Monitoring DMS Migrations.                                                             | 19/08/2026 | 19/08/2026      | https://cloudjourney.awsstudygroup.com/ |
-| 5   | - Building a Datalake with your Data.<br>- Setting up DataBrew.<br>- Configuring roles for AWS Glue. <br> - Creating a Data Catalog.<br> - Install Athena.<br> - Visualization with QuickSight. | 20/08/2026 | 20/08/2026      | https://cloudjourney.awsstudygroup.com/ |
-| 6   | - Work with Amazon DynamoDB.<br>- Manage using AWS Management Console.<br>- Use AWS CloudShell. <br> - Configure AWS CLI.                                                                       | 21/08/2026 | 21/08/2026      | https://cloudjourney.awsstudygroup.com/ |
+| Day | Tasks | Start Date | End Date | Resource / Documentation |
+| --- | --- | --- | --- | --- |
+| Sat | - Learn Elastic Load Balancing (ELB) fundamentals with a deep dive into Application Load Balancer (Layer 7).<br>- Understand Auto Scaling Groups, Launch Templates, and Target Groups mechanisms. | 15/08/2026 | 15/08/2026 | https://cloudjourney.awsstudygroup.com/ |
+| Mon | - Create a Launch Template standardizing EC2 instance configuration (AMI, Instance Type, Security Groups, User Data for web app startup).<br>- Create a Target Group and configure Health Checks to monitor instance health. | 17/08/2026 | 17/08/2026 | https://cloudjourney.awsstudygroup.com/ |
+| Tue | - Provision an Application Load Balancer (ALB) across Multi-AZ Public Subnets.<br>- Configure HTTP Listeners and Routing Rules to forward incoming requests to the Target Group. | 18/08/2026 | 18/08/2026 | https://cloudjourney.awsstudygroup.com/ |
+| Wed | - Provision an Auto Scaling Group (ASG) using the Launch Template across Private Subnets.<br>- Set group capacities (Min, Desired, Max) and attach the ASG to the ALB Target Group. | 19/08/2026 | 19/08/2026 | https://cloudjourney.awsstudygroup.com/ |
+| Thu | - Configure a Target Tracking Dynamic Scaling Policy based on Average CPU Utilization (50%).<br>- Execute server stress tests to observe automated Scale-Out (instance addition) and Scale-In (instance termination) lifecycles. | 20/08/2026 | 20/08/2026 | https://cloudjourney.awsstudygroup.com/ |
 
 ### Week 5 Achievements:
 
-- Successfully Enforced IAM Permission Boundaries: Created custom restriction policies and limited IAM users, verifying permission boundaries through hands-on access testing.
-
-- Implemented KMS Encryption & CloudTrail Auditing: Configured AWS KMS keys for Amazon S3 encryption at rest, integrated AWS CloudTrail for activity tracking, and queried audit logs using Amazon Athena.
-
-- Completed End-to-End Database Migration: Configured AWS DMS source and target endpoints, successfully executed data migration tasks, and monitored migration performance.
-
-- Constructed Operational Data Lake & Dashboards: Configured AWS Glue IAM roles, Data Catalog, and AWS Glue DataBrew for ETL operations, running queries in Athena and building interactive visualizations in Amazon QuickSight.
-
-- Mastered Amazon DynamoDB & AWS CLI Operations: Created and managed NoSQL DynamoDB tables through the AWS Management Console, AWS CloudShell, and locally configured AWS CLI.
+- Successfully built a Multi-AZ load balancing and auto-scaling infrastructure using ALB and ASG.
+- Verified automatic failure detection and self-healing node replacement without impacting user availability.
+- Validated dynamic horizontal scaling behavior under simulated high-traffic conditions.
